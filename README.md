@@ -25,13 +25,14 @@ We show that both the electrochemical currents and optical absorbance transients
 
 ```text
 .
-├─ src/
-│   └─ Unified Electro–Optical Transient Deconvolution Code.py    ← Main demo script
-├─ data/
-│   ├─ Echem_Current/                        ← I(t) @ 0.80 V vs Ag/AgCl
-│   └─ Optical_Delta-OD/                     ← ΔOD(t) @ 0.80 V (500 nm wavelength)
+├─ Unified Electro–Optical Transient Deconvolution Code.py    ← Main demo script
+├─ Data.zip                                  ← Demo data; unzip before running
+│   └─ Data/
+│       ├─ Echem_Current/                    ← I(t) @ 0.80 V vs Ag/AgCl
+│       └─ Optical_Delta-OD/                 ← ΔOD(t) @ 0.80 V (500 nm wavelength)
+├─ Figures/                                  ← Example output
+├─ requirements.txt
 └─ LICENSE
-
 ```
 
 *The bundled datasets reproduce Figure 5a of the associated paper in https://doi.org/10.1021/jacs.4c09261.*
@@ -47,7 +48,7 @@ The toolkit is validated on **Python 3.9** (e.g., 3.9.7). It is recommended to c
 pyenv install 3.9.7
 
 # Install dependencies
-pip install numpy pandas matplotlib scipy
+pip install -r requirements.txt
 
 ```
 
@@ -57,19 +58,14 @@ pip install numpy pandas matplotlib scipy
 
 ## Running the Demo
 
-1. Open `Unified Electro–Optical Transient Deconvolution Code.py`.
-2. Locate the **User-configurable constants** section.
-3. Ensure `CSV_PATH` points to the demo current data:
-`Data/Echem_Current/Anodic_Current_vs_Time.csv`
-4. Ensure `CSV_OD_PATH` points to the demo optical data:
-`Data/Optical_Delta-OD/Anodic_Optical_Density_vs_Time.csv`
-5. Run the script:
-```bash
-python Unified Electro–Optical Transient Deconvolution Code.py
+1. Unzip `Data.zip` in the repository root, which creates the `Data/` folder.
+2. Run the script from the repository root:
 
+```bash
+python "Unified Electro–Optical Transient Deconvolution Code.py"
 ```
 
-
+`CSV_PATH` and `CSV_OD_PATH` in the **User-configurable constants** section already point to the demo files.
 
 **Output:**
 Three figures will be generated:
@@ -143,27 +139,11 @@ This ensures the script processes only the electrochemical data without raising 
 Adjust `T_SHORT_MAX` and `T_LIN_REGION` based on your experiment duration to optimize fitting.
 
 * **Guideline (based on a 120s experiment):**
-* `T_LIN_REGION = (20.0, 80.0)`: The long-time window used for the initial  vs.  linear fit to estimate the diffusion coefficient ().
-* `T_SHORT_MAX = 60.0`: The short-time window (0–60s) used for the global non-linear fit to extract kinetic parameters (, ) and separate surface/bulk layers.
+* `T_LIN_REGION = (20.0, 80.0)`: The long-time window used for the initial $\ln I$ vs. $t$ linear fit to estimate the diffusion coefficient ($D_{Chem}$).
+* `T_SHORT_MAX = 60.0`: The short-time window (0–60s) used for the global non-linear fit to extract kinetic parameters ($k_{Surf}$, $D_{Chem}$) and separate surface/bulk layers.
 
 
 * **Scaling:** These values are not rigid. If your experiment is significantly longer or shorter than 120s, scale these windows proportionally. You may also fine-tune them to exclude noisy tails or initial instrument ringing.
-
----
-
-## Method Summary
-
-| Step | Time Window | Purpose | Output |
-| --- | --- | --- | --- |
-| **1** | Long-time (e.g., 20–80s) |  vs  linear fit | (Initial Guess) |
-| **2** | Short-time (e.g., 0–60s) | Pre-fit surface + diffusion expression | Refined Initial Guesses |
-| **3** | Short-time (e.g., 0–60s) | Global fit (common ) | **, , , ** |
-
-For Optical Deconvolution:
-
-
-
-*Where  components are integrated from the fitted current components.*
 
 ---
 
@@ -193,7 +173,7 @@ If you use this toolkit in your research, please cite the following software and
   author = {Luhan WEI},
   title = {Current–Transient & Optical Deconvolution Toolkit},
   year = {2025},
-  url = {[https://github.com/LuhanWEI/SurfBulk-Deconv](https://github.com/LuhanWEI/SurfBulk-Deconv)},
+  url = {https://github.com/LuhanWEI/SurfBulk-Deconv-A-PITT-Toolkit},
   note = {MIT License}
 }
 

@@ -28,16 +28,17 @@ Quick Start
 
 1.  Install dependencies::
 
-        pip install numpy pandas matplotlib scipy
+        pip install -r requirements.txt
 
-2.  Point *both* paths below to your csv files:
+2.  Unzip ``Data.zip`` here to run the demo, or point *both* paths below to
+    your own csv files:
 
         CSV_PATH     – current-vs-time data  (cols: time/s , I/mA)
         CSV_OD_PATH  – UV–Vis ΔOD time trace (cols: time/s , OD)
 
 3.  Run::
 
-        Unified Electro–Optical Transient Deconvolution.py
+        python "Unified Electro–Optical Transient Deconvolution Code.py"
 """
 # --------------------------------------------------------------------------- #
 # Imports
@@ -57,10 +58,10 @@ from scipy.optimize import curve_fit, fsolve
 # User-configurable constants
 # --------------------------------------------------------------------------- #
 CSV_PATH: str = (
-    r"path\to\Anodic_Current_vs_Time.csv"              # ← current trace
+    "Data/Echem_Current/Anodic_Current_vs_Time.csv"  # ← current trace
 )
 CSV_OD_PATH: str = (
-    r"path\to\Anodic_Optical_Density_vs_Time.csv"      # ← UV–Vis trace
+    "Data/Optical_Delta-OD/Anodic_Optical_Density_vs_Time.csv"  # ← UV–Vis trace
 )
 
 
@@ -357,7 +358,7 @@ def main() -> None:
     
     tbl = plt.table(
         cellText=table_vals,
-        rowLabels=["$\itk$", "$\itD$", "$\itL$$_{Surf}$", "$\it{Bi}$"],
+        rowLabels=[r"$\mathit{k}$", r"$\mathit{D}$", r"$\mathit{L}_{Surf}$", r"$\mathit{Bi}$"],
         colLabels=["Value", "Unit"],
         loc="upper right",
         bbox=[0.45, 0.25, 0.50, 0.35])
@@ -400,7 +401,7 @@ def main() -> None:
               label=r"ΔOD$_{Total}$")
     
     plt.xlabel("Time / s", fontsize=FONT_SZ)
-    plt.ylabel("$\Delta$OD (a.u.)", fontsize=FONT_SZ)
+    plt.ylabel(r"$\Delta$OD (a.u.)", fontsize=FONT_SZ)
     plt.legend(frameon=False, fontsize=18)
     ax3 = plt.gca()
     for spine in ax3.spines.values():
