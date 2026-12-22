@@ -202,7 +202,9 @@ def Charge_Integration(x_data, y_data):
     return np.array(Q_Exp)
 
 # --------------------------------------------------------------------------- #
-# Model definitions (original formulas, untouched)
+# Model definitions
+# special.erfcx(x) = exp(x**2) * erfc(x), evaluated without the overflow that
+# exp(x**2) hits at x**2 > 709, which stops or misleads the fit.
 # --------------------------------------------------------------------------- #
 def edlc_pseudo(tau_d: float,
                 t: np.ndarray,
@@ -214,8 +216,7 @@ def edlc_pseudo(tau_d: float,
     """Short-time analytical expression (pre-fit)."""
     y_surface = i0 * np.exp(-t / tau_edl)
     y_bulk = (lamda * (a / tau_d)
-              * np.exp(lamda**2 * t / tau_d)
-              * special.erfc(lamda * np.sqrt(t / tau_d))
+              * special.erfcx(lamda * np.sqrt(t / tau_d))
               + C)
     return y_surface + y_bulk
 
@@ -230,8 +231,7 @@ def edlc_common_k(Q_tot: float,
     """Global model with common surface rate constant k."""
     y_surface = i0 * np.exp(-t * (k / l_surf))
     y_bulk = (Q_tot * (k / L_CM)
-              * np.exp(k ** 2 * t / D)
-              * special.erfc(k * np.sqrt(t / D))
+              * special.erfcx(k * np.sqrt(t / D))
               + C)
     return y_surface + y_bulk
 
